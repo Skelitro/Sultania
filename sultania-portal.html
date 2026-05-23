@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sultania Project Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #F5C518;
+    --gold-light: #FFD84D;
+    --gold-dark: #C9A000;
+    --white: #FFFFFF;
+    --off-white: #FAFAF8;
+    --cream: #F7F4EE;
+    --charcoal: #1A1A1A;
+    --dark: #111111;
+    --mid-gray: #888;
+    --border: rgba(245, 197, 24, 0.3);
+    --denied: #FF4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--charcoal);
+    overflow: hidden;
+  }
+
+  /* ─── PAGE SYSTEM ─── */
+  .page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+  .page.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ─── DECORATIVE GRID LINES ─── */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(245,197,24,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,197,24,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ══════════════════════════════════════
+     LOGIN PAGE
+  ══════════════════════════════════════ */
+  #login-page {
+    background: var(--dark);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .login-corner {
+    position: absolute;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(245,197,24,0.25);
+    text-transform: uppercase;
+  }
+  .login-corner.tl { top: 28px; left: 32px; }
+  .login-corner.tr { top: 28px; right: 32px; text-align: right; }
+  .login-corner.bl { bottom: 28px; left: 32px; }
+  .login-corner.br { bottom: 28px; right: 32px; text-align: right; }
+
+  .login-gold-line-h {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,197,24,0.4), transparent);
+  }
+  .login-gold-line-h.top { top: 50px; }
+  .login-gold-line-h.bottom { bottom: 50px; }
+
+  .login-gold-line-v {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(245,197,24,0.3), transparent);
+  }
+  .login-gold-line-v.left { left: 60px; }
+  .login-gold-line-v.right { right: 60px; }
+
+  .login-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    animation: loginFadeIn 1.2s ease forwards;
+  }
+
+  @keyframes loginFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0.7;
+  }
+
+  .login-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 3px;
+    text-align: center;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  .login-title span { color: var(--gold); }
+
+  .login-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 17px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    margin-bottom: 56px;
+  }
+
+  .login-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin-bottom: 56px;
+  }
+
+  .login-field-wrap {
+    position: relative;
+    width: 380px;
+    max-width: 90vw;
+    margin-bottom: 24px;
+  }
+
+  .login-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .login-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(245,197,24,0.25);
+    border-radius: 2px;
+    padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    caret-color: var(--gold);
+  }
+  .login-input::placeholder { color: rgba(255,255,255,0.15); letter-spacing: 1px; }
+  .login-input:focus {
+    border-color: rgba(245,197,24,0.7);
+    background: rgba(255,255,255,0.07);
+    box-shadow: 0 0 0 3px rgba(245,197,24,0.08), inset 0 0 20px rgba(245,197,24,0.03);
+  }
+  .login-input.error {
+    border-color: rgba(255,68,68,0.6);
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  .login-error-msg {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--denied);
+    text-transform: uppercase;
+    margin-top: 10px;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .login-error-msg.show { display: block; opacity: 1; }
+
+  .login-btn {
+    width: 380px;
+    max-width: 90vw;
+    padding: 16px;
+    background: var(--gold);
+    border: none;
+    border-radius: 2px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dark);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.15s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .login-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .login-btn:hover {
+    background: var(--gold-light);
+    box-shadow: 0 8px 30px rgba(245,197,24,0.4);
+    transform: translateY(-1px);
+  }
+  .login-btn:active { transform: translateY(0); }
+
+  .login-note {
+    margin-top: 28px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.15);
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════════════
+     VIEWER PAGE
+  ══════════════════════════════════════ */
+  #viewer-page {
+    background: var(--off-white);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .viewer-header {
+    background: var(--white);
+    border-bottom: 1px solid rgba(245,197,24,0.2);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  }
+
+  .viewer-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .viewer-logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--dark);
+  }
+  .viewer-logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--charcoal);
+  }
+
+  .viewer-badge {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    border: 1px solid rgba(245,197,24,0.4);
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+
+  .viewer-main {
+    padding: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .viewer-project-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: var(--charcoal);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .viewer-project-name span { color: var(--gold); }
+
+  .viewer-project-sub {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--mid-gray);
+    letter-spacing: 2px;
+    margin-bottom: 48px;
+  }
+
+  /* Progress Bar */
+  .progress-section {
+    background: var(--white);
+    border: 1px solid rgba(245,197,24,0.15);
+    border-radius: 4px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+  }
+  .progress-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+  .progress-pct {
+    font-family: 'Cinzel', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 2px;
+    line-height: 1;
+    transition: all 0.8s ease;
+  }
+  .progress-pct span {
+    font-size: 20px;
+    color: var(--mid-gray);
+    font-weight: 400;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(245,197,24,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    border-radius: 4px;
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 12px;
+    height: 12px;
+    background: var(--white);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(245,197,24,0.6);
+  }
+
+  .progress-phases {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  .phase-item {
+    text-align: center;
+    flex: 1;
+    padding: 0 4px;
+  }
+  .phase-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(245,197,24,0.2);
+    margin: 0 auto 6px;
+    transition: background 0.6s ease;
+  }
+  .phase-dot.active { background: var(--gold); box-shadow: 0 0 6px rgba(245,197,24,0.5); }
+  .phase-name {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.3);
+    transition: color 0.6s ease;
+  }
+  .phase-name.active { color: var(--gold-dark); }
+
+  /* Map section */
+  .map-section {
+    background: var(--white);
+    border: 1px solid rgba(245,197,24,0.15);
+    border-radius: 4px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  }
+
+  .map-section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .map-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(245,197,24,0.3), transparent);
+  }
+
+  .map-container {
+    position: relative;
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #1a1a1a;
+    line-height: 0;
+    cursor: default;
+    user-select: none;
+  }
+
+  .map-container svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* The fog overlay */
+  .map-fog {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+  /* fog is drawn as an SVG gradient overlay updated by JS */
+
+  .map-legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .map-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--mid-gray);
+  }
+  .map-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ══════════════════════════════════════
+     ADMIN PAGE
+  ══════════════════════════════════════ */
+  #admin-page {
+    background: var(--dark);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .admin-header {
+    background: rgba(20,20,20,0.98);
+    border-bottom: 1px solid rgba(245,197,24,0.15);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .admin-logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: var(--white);
+  }
+  .admin-logo-text span { color: var(--gold); }
+
+  .admin-badge {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(245,197,24,0.5);
+    padding: 5px 12px;
+    border-radius: 2px;
+    animation: pulseBorder 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulseBorder {
+    0%,100% { border-color: rgba(245,197,24,0.5); box-shadow: none; }
+    50% { border-color: rgba(245,197,24,0.9); box-shadow: 0 0 12px rgba(245,197,24,0.2); }
+  }
+
+  .admin-main {
+    padding: 48px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .admin-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .admin-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 3px;
+    margin-bottom: 48px;
+  }
+
+  .admin-current-display {
+    background: rgba(245,197,24,0.06);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 4px;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .admin-current-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+  .admin-current-pct {
+    font-family: 'Cinzel', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 2px;
+    transition: all 0.5s ease;
+  }
+
+  .admin-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(245,197,24,0.12);
+    border-radius: 4px;
+    padding: 36px;
+    margin-bottom: 24px;
+  }
+  .admin-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .admin-card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(245,197,24,0.3), transparent);
+  }
+
+  .admin-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .admin-field-row.single { grid-template-columns: 1fr; }
+
+  .admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .admin-field label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .admin-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(245,197,24,0.2);
+    border-radius: 2px;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    caret-color: var(--gold);
+    -webkit-appearance: none;
+    color-scheme: dark;
+  }
+  .admin-input::placeholder { color: rgba(255,255,255,0.2); }
+  .admin-input:focus {
+    border-color: rgba(245,197,24,0.6);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .range-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .admin-range {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: rgba(245,197,24,0.15);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  .admin-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(245,197,24,0.5);
+    transition: box-shadow 0.2s;
+  }
+  .admin-range::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 18px rgba(245,197,24,0.7);
+  }
+  .range-val {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    min-width: 52px;
+    text-align: right;
+  }
+
+  .admin-btn {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 2px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .admin-btn.primary {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 600;
+  }
+  .admin-btn.primary:hover {
+    background: var(--gold-light);
+    box-shadow: 0 8px 30px rgba(245,197,24,0.4);
+    transform: translateY(-1px);
+  }
+  .admin-btn.secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid rgba(245,197,24,0.4);
+  }
+  .admin-btn.secondary:hover {
+    background: rgba(245,197,24,0.08);
+    border-color: var(--gold);
+  }
+  .admin-btn.danger {
+    background: transparent;
+    color: #FF6B6B;
+    border: 1px solid rgba(255,107,107,0.3);
+    font-size: 10px;
+    padding: 10px 16px;
+  }
+  .admin-btn.danger:hover { background: rgba(255,107,107,0.1); border-color: rgba(255,107,107,0.6); }
+
+  .admin-success {
+    background: rgba(100,200,120,0.08);
+    border: 1px solid rgba(100,200,120,0.3);
+    border-radius: 2px;
+    padding: 14px 18px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #80D890;
+    margin-top: 16px;
+    display: none;
+    text-transform: uppercase;
+  }
+  .admin-success.show { display: block; }
+
+  /* Scheduled list */
+  .scheduled-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .scheduled-item {
+    background: rgba(245,197,24,0.04);
+    border: 1px solid rgba(245,197,24,0.12);
+    border-radius: 2px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .scheduled-item-info {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .scheduled-tag {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(245,197,24,0.1);
+    padding: 4px 8px;
+    border-radius: 2px;
+  }
+  .scheduled-info-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+  .scheduled-pct-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .scheduled-empty {
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.2);
+    text-transform: uppercase;
+  }
+
+  .admin-back {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    cursor: pointer;
+    padding: 8px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 48px;
+    transition: color 0.3s;
+  }
+  .admin-back:hover { color: var(--gold); }
+  .admin-back::before { content: '←'; font-size: 14px; }
+
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+<div id="login-page" class="page active">
+  <div class="login-corner tl">SULTANIA PROJECT</div>
+  <div class="login-corner tr">PORTAL v2.0</div>
+  <div class="login-corner bl">CLASSIFIED ACCESS</div>
+  <div class="login-corner br">2034 &mdash; PRESENT</div>
+  <div class="login-gold-line-h top"></div>
+  <div class="login-gold-line-h bottom"></div>
+  <div class="login-gold-line-v left"></div>
+  <div class="login-gold-line-v right"></div>
+
+  <div class="login-center">
+    <div class="login-eyebrow">Authorized Personnel Only</div>
+    <div class="login-title">Greetings,<br><span>Let's Start</span></div>
+    <div class="login-subtitle">Enter your access key to continue</div>
+    <div class="login-divider"></div>
+
+    <div class="login-field-wrap">
+      <label class="login-label" for="key-input">Access Key</label>
+      <input
+        id="key-input"
+        class="login-input"
+        type="password"
+        placeholder="● ● ● ● ● ● ● ● ● ● ● ●"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <div class="login-error-msg" id="login-error">⚠ &nbsp; Access Denied — Invalid Key</div>
+    </div>
+
+    <button class="login-btn" onclick="attemptLogin()">
+      Request Access
+    </button>
+
+    <div class="login-note">Sultania Development Authority · Confidential</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIEWER PAGE
+══════════════════════════════════════ -->
+<div id="viewer-page" class="page">
+  <div class="viewer-header">
+    <div class="viewer-logo">
+      <div class="viewer-logo-mark">S</div>
+      <div class="viewer-logo-text">SULTANIA</div>
+    </div>
+    <div class="viewer-badge">Project Overview</div>
+  </div>
+
+  <div class="viewer-main">
+    <div class="viewer-project-name">SUL<span>T</span>ANIA</div>
+    <div class="viewer-project-sub">Underground Luxury Development — Confidential Progress Report</div>
+
+    <!-- Progress Bar -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <div class="progress-label">Overall Completion</div>
+        <div class="progress-pct" id="viewer-pct-display">0<span>%</span></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="viewer-progress-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-phases">
+        <div class="phase-item">
+          <div class="phase-dot" id="phase-0"></div>
+          <div class="phase-name" id="phase-name-0">Entrance</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-dot" id="phase-1"></div>
+          <div class="phase-name" id="phase-name-1">Lobby</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-dot" id="phase-2"></div>
+          <div class="phase-name" id="phase-name-2">Rooms</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-dot" id="phase-3"></div>
+          <div class="phase-name" id="phase-name-3">Dining</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-dot" id="phase-4"></div>
+          <div class="phase-name" id="phase-name-4">Suites</div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-dot" id="phase-5"></div>
+          <div class="phase-name" id="phase-name-5">Pool & Spa</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-section">
+      <div class="map-section-title">Project Depth Map</div>
+      <div class="map-container" id="map-container">
+        <!-- SVG Cross-section Map of Sultania -->
+        <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#87CEEB"/>
+              <stop offset="100%" stop-color="#C8E8F5"/>
+            </linearGradient>
+            <linearGradient id="topsoilGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8B5E3C"/>
+              <stop offset="100%" stop-color="#6B4423"/>
+            </linearGradient>
+            <linearGradient id="subsoilGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5C3D1E"/>
+              <stop offset="100%" stop-color="#4A2E12"/>
+            </linearGradient>
+            <linearGradient id="parentGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3A2410"/>
+              <stop offset="100%" stop-color="#2E1C0A"/>
+            </linearGradient>
+            <linearGradient id="bedrockGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4A4A4A"/>
+              <stop offset="100%" stop-color="#2A2A2A"/>
+            </linearGradient>
+            <filter id="roomShadow">
+              <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.4"/>
+            </filter>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- SKY -->
+          <rect x="0" y="0" width="1280" height="110" fill="url(#skyGrad)"/>
+          <!-- clouds -->
+          <ellipse cx="200" cy="45" rx="60" ry="20" fill="white" opacity="0.8"/>
+          <ellipse cx="170" cy="50" rx="40" ry="18" fill="white" opacity="0.7"/>
+          <ellipse cx="230" cy="50" rx="45" ry="16" fill="white" opacity="0.6"/>
+          <ellipse cx="900" cy="35" rx="70" ry="22" fill="white" opacity="0.6"/>
+          <ellipse cx="870" cy="40" rx="50" ry="18" fill="white" opacity="0.5"/>
+          <ellipse cx="940" cy="38" rx="55" ry="16" fill="white" opacity="0.5"/>
+          <!-- trees -->
+          <rect x="80" y="65" width="8" height="28" fill="#5D8A3C"/>
+          <ellipse cx="84" cy="58" rx="22" ry="26" fill="#4A7030"/>
+          <rect x="130" y="72" width="7" height="22" fill="#5D8A3C"/>
+          <ellipse cx="133" cy="65" rx="18" ry="22" fill="#56803A"/>
+          <rect x="1080" y="65" width="8" height="28" fill="#5D8A3C"/>
+          <ellipse cx="1084" cy="58" rx="22" ry="26" fill="#4A7030"/>
+          <rect x="1130" y="72" width="7" height="22" fill="#5D8A3C"/>
+          <ellipse cx="1133" cy="65" rx="18" ry="22" fill="#56803A"/>
+
+          <!-- Modern building above ground (left) -->
+          <rect x="320" y="22" width="230" height="82" rx="2" fill="#D0D8E0" stroke="#B0B8C0" stroke-width="1"/>
+          <!-- Glass facade lines -->
+          <rect x="330" y="25" width="210" height="72" rx="1" fill="#A8C4D8" opacity="0.7"/>
+          <line x1="370" y1="25" x2="370" y2="97" stroke="#90A8BC" stroke-width="1" opacity="0.6"/>
+          <line x1="420" y1="25" x2="420" y2="97" stroke="#90A8BC" stroke-width="1" opacity="0.6"/>
+          <line x1="470" y1="25" x2="470" y2="97" stroke="#90A8BC" stroke-width="1" opacity="0.6"/>
+          <line x1="520" y1="25" x2="520" y2="97" stroke="#90A8BC" stroke-width="1" opacity="0.6"/>
+          <!-- structural frame -->
+          <rect x="315" y="18" width="8" height="90" fill="#8090A0"/>
+          <rect x="545" y="18" width="8" height="90" fill="#8090A0"/>
+          <rect x="315" y="18" width="238" height="8" fill="#8090A0"/>
+          <!-- entrance tunnel down -->
+          <rect x="418" y="98" width="34" height="30" fill="#5A5A5A"/>
+
+          <!-- Parking canopy (right) -->
+          <rect x="800" y="55" width="180" height="12" rx="2" fill="#C8CDD4" stroke="#B0B5BC" stroke-width="1"/>
+          <rect x="802" y="65" width="8" height="38" fill="#B0B5BC"/>
+          <rect x="968" y="65" width="8" height="38" fill="#B0B5BC"/>
+          <!-- Cars -->
+          <rect x="830" y="65" width="60" height="28" rx="5" fill="#4A90D9" stroke="#3A70B9" stroke-width="1.5"/>
+          <rect x="838" y="68" width="44" height="16" rx="3" fill="#6AAAE9" opacity="0.8"/>
+          <ellipse cx="845" cy="95" rx="8" ry="8" fill="#222"/>
+          <ellipse cx="845" cy="95" rx="5" ry="5" fill="#888"/>
+          <ellipse cx="879" cy="95" rx="8" ry="8" fill="#222"/>
+          <ellipse cx="879" cy="95" rx="5" ry="5" fill="#888"/>
+          <rect x="905" y="70" width="55" height="25" rx="5" fill="#C8C8C8" stroke="#A8A8A8" stroke-width="1.5"/>
+          <rect x="912" y="73" width="41" height="14" rx="3" fill="#DDD" opacity="0.8"/>
+          <ellipse cx="912" cy="97" rx="7" ry="7" fill="#222"/>
+          <ellipse cx="912" cy="97" rx="4" ry="4" fill="#888"/>
+          <ellipse cx="943" cy="97" rx="7" ry="7" fill="#222"/>
+          <ellipse cx="943" cy="97" rx="4" ry="4" fill="#888"/>
+          <!-- EV charger -->
+          <rect x="790" y="70" width="14" height="28" rx="2" fill="#3A9A5C" stroke="#2A8A4C" stroke-width="1"/>
+          <rect x="794" y="74" width="6" height="12" rx="1" fill="#6ACA8C"/>
+          <line x1="797" y1="98" x2="815" y2="88" stroke="#888" stroke-width="2"/>
+
+          <!-- Ground line -->
+          <rect x="0" y="104" width="1280" height="14" fill="#9B7A5A"/>
+
+          <!-- LABEL: OUTSIDE -->
+          <rect x="1000" y="55" width="130" height="26" rx="2" fill="#1A1A1A" opacity="0.85"/>
+          <text x="1065" y="72" font-family="sans-serif" font-size="11" fill="#F5C518" text-anchor="middle" letter-spacing="2" font-weight="600">OUTSIDE</text>
+          <circle cx="1000" cy="68" r="5" fill="#F5C518"/>
+          <text x="1065" y="87" font-family="sans-serif" font-size="9" fill="#aaa" text-anchor="middle" letter-spacing="1">(ENTRANCE)</text>
+
+          <!-- ── TOPSOIL LAYER ── -->
+          <rect x="0" y="118" width="1280" height="152" fill="url(#topsoilGrad)"/>
+          <!-- organic texture blobs -->
+          <ellipse cx="100" cy="160" rx="80" ry="30" fill="#7A5230" opacity="0.4"/>
+          <ellipse cx="350" cy="200" rx="120" ry="25" fill="#7A5230" opacity="0.3"/>
+          <ellipse cx="900" cy="180" rx="100" ry="28" fill="#7A5230" opacity="0.3"/>
+          <ellipse cx="1150" cy="220" rx="90" ry="22" fill="#6B4820" opacity="0.35"/>
+
+          <!-- Root-like branches connecting reception -->
+          <path d="M435,118 C435,140 435,155 470,165 C505,175 530,175 530,190" stroke="#5A3A18" stroke-width="12" fill="none" opacity="0.7"/>
+          <path d="M505,175 C540,175 560,178 570,185" stroke="#5A3A18" stroke-width="8" fill="none" opacity="0.5"/>
+          <path d="M435,155 C400,160 380,168 370,175" stroke="#5A3A18" stroke-width="8" fill="none" opacity="0.5"/>
+
+          <!-- RECEPTION ROOM -->
+          <rect x="330" y="175" width="360" height="88" rx="4" fill="#F0EBE0" filter="url(#roomShadow)"/>
+          <rect x="330" y="175" width="360" height="88" rx="4" fill="none" stroke="#D4C090" stroke-width="1.5"/>
+          <!-- reception desk -->
+          <rect x="360" y="198" width="90" height="44" rx="3" fill="#D4C090"/>
+          <rect x="365" y="200" width="80" height="36" rx="2" fill="#E8D8B0"/>
+          <rect x="390" y="205" width="30" height="20" rx="2" fill="#C8B880"/>
+          <!-- receptionist figure -->
+          <ellipse cx="406" cy="198" rx="7" ry="7" fill="#D4A870"/>
+          <rect x="400" y="205" width="12" height="14" rx="2" fill="#4A6A8A"/>
+          <!-- sofa -->
+          <rect x="530" y="210" width="60" height="32" rx="6" fill="#A0906A"/>
+          <rect x="532" y="208" width="56" height="12" rx="4" fill="#B0A07A"/>
+          <rect x="530" y="215" width="6" height="22" rx="3" fill="#B0A07A"/>
+          <rect x="584" y="215" width="6" height="22" rx="3" fill="#B0A07A"/>
+          <!-- plant -->
+          <rect x="610" y="224" width="6" height="20" fill="#7A5A2A"/>
+          <ellipse cx="613" cy="220" rx="12" ry="14" fill="#3A8A3A"/>
+          <ellipse cx="606" cy="225" rx="8" ry="10" fill="#4A9A4A"/>
+          <!-- lights -->
+          <circle cx="380" cy="180" r="4" fill="#F5C518" opacity="0.7"/>
+          <circle cx="435" cy="180" r="4" fill="#F5C518" opacity="0.7"/>
+          <circle cx="490" cy="180" r="4" fill="#F5C518" opacity="0.7"/>
+          <line x1="380" y1="175" x2="380" y2="180" stroke="#D4C090" stroke-width="1.5"/>
+          <line x1="435" y1="175" x2="435" y2="180" stroke="#D4C090" stroke-width="1.5"/>
+          <line x1="490" y1="175" x2="490" y2="180" stroke="#D4C090" stroke-width="1.5"/>
+          <!-- label -->
+          <rect x="502" y="185" width="165" height="22" rx="3" fill="#1A1A1A" opacity="0.85"/>
+          <text x="514" y="200" font-family="sans-serif" font-size="10" fill="white" letter-spacing="1">🛎 Reception and Lounge</text>
+
+          <!-- LABEL: TOP SOIL LAYER -->
+          <circle cx="975" cy="168" r="5" fill="#F5C518"/>
+          <text x="988" y="163" font-family="sans-serif" font-size="11" fill="white" letter-spacing="2" font-weight="700">TOP SOIL LAYER</text>
+          <text x="988" y="178" font-family="sans-serif" font-size="9" fill="#bbb" letter-spacing="1">(LOBBY/RECEPTION)</text>
+
+          <!-- ── SUBSOIL LAYER ── -->
+          <rect x="0" y="270" width="1280" height="185" fill="url(#subsoilGrad)"/>
+          <!-- roots / veins -->
+          <path d="M380,270 C380,295 330,310 280,320 C230,330 200,340 180,355" stroke="#4A2E12" stroke-width="14" fill="none" opacity="0.7"/>
+          <path d="M380,295 C380,310 380,340 380,355" stroke="#4A2E12" stroke-width="14" fill="none" opacity="0.6"/>
+          <path d="M380,295 C430,305 500,308 550,310" stroke="#4A2E12" stroke-width="10" fill="none" opacity="0.5"/>
+          <path d="M700,280 C750,285 810,290 860,290" stroke="#4A2E12" stroke-width="10" fill="none" opacity="0.5"/>
+
+          <!-- HOTEL ROOMS (left cluster) -->
+          <rect x="100" y="282" width="240" height="160" rx="4" fill="#F8F6F0" filter="url(#roomShadow)"/>
+          <rect x="100" y="282" width="240" height="160" rx="4" fill="none" stroke="#D4C090" stroke-width="1.5"/>
+          <!-- grid of 4 rooms (2x2) -->
+          <line x1="220" y1="282" x2="220" y2="442" stroke="#D4C090" stroke-width="1"/>
+          <line x1="100" y1="362" x2="340" y2="362" stroke="#D4C090" stroke-width="1"/>
+          <!-- beds in each room -->
+          <rect x="115" y="297" width="85" height="55" rx="3" fill="#EDE8D8"/>
+          <rect x="122" y="302" width="30" height="42" rx="2" fill="#C8B890"/>
+          <rect x="122" y="298" width="30" height="8" rx="1" fill="#F0E0C0"/>
+          <rect x="158" y="302" width="30" height="42" rx="2" fill="#C8B890"/>
+          <rect x="158" y="298" width="30" height="8" rx="1" fill="#F0E0C0"/>
+          <!-- bathroom (top right room) -->
+          <rect x="228" y="297" width="100" height="55" rx="3" fill="#E8F0F8"/>
+          <rect x="248" y="318" width="24" height="28" rx="2" fill="#C8D8E8"/>
+          <rect x="285" y="320" width="22" height="22" rx="2" fill="#C8D8E8"/>
+          <ellipse cx="296" cy="340" rx="8" ry="5" fill="#A8C8D8"/>
+          <!-- room 3 -->
+          <rect x="115" y="375" width="85" height="55" rx="3" fill="#EDE8D8"/>
+          <rect x="122" y="380" width="70" height="42" rx="2" fill="#C8B890"/>
+          <rect x="122" y="376" width="70" height="8" rx="1" fill="#F0E0C0"/>
+          <!-- room 4 - single bed -->
+          <rect x="228" y="375" width="100" height="55" rx="3" fill="#EDE8D8"/>
+          <rect x="253" y="380" width="50" height="42" rx="2" fill="#C8B890"/>
+          <rect x="253" y="376" width="50" height="8" rx="1" fill="#F0E0C0"/>
+          <!-- label -->
+          <rect x="110" y="285" width="120" height="20" rx="2" fill="#1A1A1A" opacity="0.85"/>
+          <text x="122" y="299" font-family="sans-serif" font-size="9" fill="white" letter-spacing="1">🛏 Hotel Rooms</text>
+
+          <!-- SMALL GYM (right) -->
+          <rect x="680" y="282" width="200" height="160" rx="4" fill="#F0F4F8" filter="url(#roomShadow)"/>
+          <rect x="680" y="282" width="200" height="160" rx="4" fill="none" stroke="#D4C090" stroke-width="1.5"/>
+          <!-- treadmill -->
+          <rect x="700" y="330" width="55" height="35" rx="3" fill="#A0B0C0"/>
+          <rect x="703" y="335" width="49" height="10" rx="1" fill="#C0D0E0"/>
+          <rect x="705" y="346" width="45" height="14" rx="2" fill="#B0C0D0"/>
+          <rect x="718" y="310" width="6" height="20" rx="2" fill="#8090A0"/>
+          <rect x="714" y="308" width="14" height="4" rx="2" fill="#607080"/>
+          <!-- weights / barbell -->
+          <rect x="773" y="320" width="70" height="8" rx="3" fill="#607080"/>
+          <rect x="765" y="314" width="12" height="20" rx="3" fill="#404850"/>
+          <rect x="851" y="314" width="12" height="20" rx="3" fill="#404850"/>
+          <!-- stationary bike shape -->
+          <rect x="700" y="376" width="40" height="45" rx="3" fill="#8090A0"/>
+          <ellipse cx="720" cy="395" rx="16" ry="16" fill="#607080"/>
+          <ellipse cx="720" cy="395" rx="10" ry="10" fill="#8090A0"/>
+          <!-- window -->
+          <rect x="838" y="295" width="28" height="40" rx="2" fill="#C8E0F0" stroke="#A0B8C8" stroke-width="1"/>
+          <!-- label -->
+          <rect x="738" y="285" width="100" height="20" rx="2" fill="#1A1A1A" opacity="0.85"/>
+          <text x="750" y="299" font-family="sans-serif" font-size="9" fill="white" letter-spacing="1">🏋 Small Gym</text>
+
+          <!-- LABEL: SUBSOIL LAYER -->
+          <circle cx="975" cy="316" r="5" fill="#E8A040"/>
+          <text x="988" y="311" font-family="sans-serif" font-size="11" fill="white" letter-spacing="2" font-weight="700">SUBSOIL LAYER</text>
+          <text x="988" y="326" font-family="sans-serif" font-size="9" fill="#bbb" letter-spacing="1">(GUEST ROOMS/AMENITIES)</text>
+
+          <!-- ── PARENT MATERIAL LAYER ── -->
+          <rect x="0" y="455" width="1280" height="185" fill="url(#parentGrad)"/>
+          <!-- rocky texture -->
+          <ellipse cx="200" cy="490" rx="120" ry="20" fill="#2A1A08" opacity="0.5"/>
+          <ellipse cx="600" cy="510" rx="150" ry="18" fill="#2A1A08" opacity="0.4"/>
+          <ellipse cx="1000" cy="480" rx="100" ry="15" fill="#2A1A08" opacity="0.45"/>
+
+          <!-- organic root-like connections -->
+          <path d="M380,455 C350,465 280,470 220,480 C160,490 130,500 120,510" stroke="#3A2010" stroke-width="14" fill="none" opacity="0.7"/>
+          <path d="M380,455 C380,480 430,490 435,505" stroke="#3A2010" stroke-width="14" fill="none" opacity="0.7"/>
+          <path d="M380,475 C440,480 520,484 530,490" stroke="#3A2010" stroke-width="10" fill="none" opacity="0.5"/>
+          <path d="M700,465 C750,475 800,480 820,490" stroke="#3A2010" stroke-width="10" fill="none" opacity="0.5"/>
+
+          <!-- LARGE BATH HOUSE -->
+          <rect x="30" y="490" width="280" height="140" rx="4" fill="#EEF2F5" filter="url(#roomShadow)"/>
+          <rect x="30" y="490" width="280" height="140" rx="4" fill="none" stroke="#C8D8E8" stroke-width="1.5"/>
+          <!-- sauna section -->
+          <rect x="38" y="498" width="90" height="124" rx="3" fill="#D4A870"/>
+          <rect x="42" y="502" width="82" height="114" rx="2" fill="#C09060"/>
+          <!-- sauna benches -->
+          <rect x="46" y="545" width="74" height="8" rx="1" fill="#8B6030"/>
+          <rect x="46" y="555" width="74" height="8" rx="1" fill="#A07040"/>
+          <rect x="46" y="525" width="74" height="8" rx="1" fill="#8B6030"/>
+          <!-- sauna heater -->
+          <rect x="55" y="575" width="30" height="18" rx="3" fill="#606060"/>
+          <ellipse cx="70" cy="572" rx="8" ry="5" fill="#808080"/>
+          <!-- pool area -->
+          <rect x="136" y="498" width="166" height="124" rx="3" fill="#C8E8F0"/>
+          <rect x="143" y="506" width="152" height="108" rx="2" fill="#A0D8F0" opacity="0.7"/>
+          <!-- pool lane lines -->
+          <line x1="155" y1="506" x2="155" y2="614" stroke="#80B8D8" stroke-width="2" stroke-dasharray="4,4" opacity="0.5"/>
+          <line x1="175" y1="506" x2="175" y2="614" stroke="#80B8D8" stroke-width="2" stroke-dasharray="4,4" opacity="0.5"/>
+          <line x1="195" y1="506" x2="195" y2="614" stroke="#80B8D8" stroke-width="2" stroke-dasharray="4,4" opacity="0.5"/>
+          <!-- pool steps -->
+          <rect x="143" y="606" width="30" height="8" rx="1" fill="#90C8E0"/>
+          <!-- label -->
+          <rect x="40" y="493" width="135" height="20" rx="2" fill="#1A1A1A" opacity="0.85"/>
+          <text x="52" y="507" font-family="sans-serif" font-size="9" fill="white" letter-spacing="1">🛁 Large Bath House</text>
+
+          <!-- REST PLACE (center) -->
+          <rect x="355" y="480" width="220" height="148" rx="4" fill="#F2EEE5" filter="url(#roomShadow)"/>
+          <rect x="355" y="480" width="220" height="148" rx="4" fill="none" stroke="#D4C090" stroke-width="1.5"/>
+          <!-- rest place - lounge furniture -->
+          <rect x="370" y="530" width="90" height="45" rx="6" fill="#B0A080"/>
+          <rect x="372" y="527" width="86" height="14" rx="4" fill="#C0B090"/>
+          <rect x="370" y="537" width="8" height="33" rx="3" fill="#C0B090"/>
+          <rect x="452" y="537" width="8" height="33" rx="3" fill="#C0B090"/>
+          <!-- coffee table -->
+          <rect x="410" y="562" width="50" height="6" rx="2" fill="#9A8A60"/>
+          <rect x="414" y="568" width="4" height="6" rx="1" fill="#9A8A60"/>
+          <rect x="456" y="568" width="4" height="6" rx="1" fill="#9A8A60"/>
+          <!-- armchairs -->
+          <rect x="488" y="533" width="50" height="40" rx="5" fill="#A09070"/>
+          <rect x="490" y="530" width="46" height="12" rx="3" fill="#B0A080"/>
+          <!-- plant corner -->
+          <rect x="488" y="490" width="6" height="28" fill="#7A5A2A"/>
+          <ellipse cx="491" cy="485" rx="15" ry="18" fill="#2A7A2A"/>
+          <!-- label center -->
+          <rect x="375" y="493" width="130" height="24" rx="3" fill="#1A1A1A" opacity="0.88"/>
+          <text x="440" y="504" font-family="sans-serif" font-size="10" fill="#F5C518" text-anchor="middle" letter-spacing="2" font-weight="700">🛋 REST PLACE</text>
+          <text x="440" y="515" font-family="sans-serif" font-size="8" fill="#ccc" text-anchor="middle" letter-spacing="1">(LOUNGE / COMMON AREA)</text>
+
+          <!-- MODERN BUFFET -->
+          <rect x="780" y="490" width="280" height="140" rx="4" fill="#FAFAF8" filter="url(#roomShadow)"/>
+          <rect x="780" y="490" width="280" height="140" rx="4" fill="none" stroke="#D4C090" stroke-width="1.5"/>
+          <!-- counter/bar -->
+          <rect x="790" y="510" width="260" height="30" rx="3" fill="#D0B890"/>
+          <rect x="793" y="513" width="254" height="10" rx="2" fill="#E0C8A0"/>
+          <!-- food display cases on counter -->
+          <rect x="798" y="500" width="40" height="12" rx="2" fill="#C8D8E8" opacity="0.8"/>
+          <rect x="845" y="500" width="40" height="12" rx="2" fill="#C8D8E8" opacity="0.8"/>
+          <rect x="892" y="500" width="40" height="12" rx="2" fill="#C8D8E8" opacity="0.8"/>
+          <rect x="939" y="500" width="40" height="12" rx="2" fill="#C8D8E8" opacity="0.8"/>
+          <rect x="986" y="500" width="40" height="12" rx="2" fill="#C8D8E8" opacity="0.8"/>
+          <!-- pendant lights -->
+          <line x1="830" y1="493" x2="830" y2="499" stroke="#999" stroke-width="1.5"/>
+          <ellipse cx="830" cy="499" rx="7" ry="4" fill="#F5C518" opacity="0.8" filter="url(#glow)"/>
+          <line x1="880" y1="493" x2="880" y2="499" stroke="#999" stroke-width="1.5"/>
+          <ellipse cx="880" cy="499" rx="7" ry="4" fill="#F5C518" opacity="0.8" filter="url(#glow)"/>
+          <line x1="930" y1="493" x2="930" y2="499" stroke="#999" stroke-width="1.5"/>
+          <ellipse cx="930" cy="499" rx="7" ry="4" fill="#F5C518" opacity="0.8" filter="url(#glow)"/>
+          <!-- dining tables -->
+          <rect x="793" y="548" width="55" height="36" rx="2" fill="#DDD0A8"/>
+          <rect x="806" y="544" width="6" height="4" rx="1" fill="#B8A880"/>
+          <rect x="836" y="544" width="6" height="4" rx="1" fill="#B8A880"/>
+          <rect x="806" y="584" width="6" height="4" rx="1" fill="#B8A880"/>
+          <rect x="836" y="584" width="6" height="4" rx="1" fill="#B8A880"/>
+          <!-- chairs at table -->
+          <rect x="789" y="552" width="8" height="20" rx="2" fill="#C8B888"/>
+          <rect x="844" y="552" width="8" height="20" rx="2" fill="#C8B888"/>
+          <!-- repeat table -->
+          <rect x="865" y="548" width="55" height="36" rx="2" fill="#DDD0A8"/>
+          <rect x="865" y="548" width="55" height="36" rx="2" fill="#DDD0A8"/>
+          <rect x="860" y="552" width="8" height="20" rx="2" fill="#C8B888"/>
+          <rect x="916" y="552" width="8" height="20" rx="2" fill="#C8B888"/>
+          <!-- label -->
+          <rect x="793" y="493" width="140" height="20" rx="2" fill="#1A1A1A" opacity="0.85"/>
+          <text x="805" y="507" font-family="sans-serif" font-size="9" fill="white" letter-spacing="1">🍽 MODERN BUFFET</text>
+
+          <!-- LABEL: PARENT MATERIAL LAYER -->
+          <circle cx="975" cy="502" r="5" fill="#E0703A"/>
+          <text x="988" y="498" font-family="sans-serif" font-size="11" fill="white" letter-spacing="2" font-weight="700">PARENT MATERIAL</text>
+          <text x="988" y="513" font-family="sans-serif" font-size="9" fill="#bbb" letter-spacing="1">(PUBLIC SPACES/DINING)</text>
+
+          <!-- ── BEDROCK LAYER ── -->
+          <rect x="0" y="640" width="1280" height="80" fill="url(#bedrockGrad)"/>
+          <!-- rocky details -->
+          <ellipse cx="150" cy="655" rx="100" ry="12" fill="#383838" opacity="0.5"/>
+          <ellipse cx="600" cy="670" rx="180" ry="10" fill="#383838" opacity="0.4"/>
+          <ellipse cx="1050" cy="650" rx="130" ry="14" fill="#383838" opacity="0.45"/>
+
+          <!-- INDOOR SWIMMING POOL -->
+          <rect x="30" y="648" width="490" height="70" rx="4" fill="#1A2A3A" filter="url(#roomShadow)"/>
+          <rect x="30" y="648" width="490" height="70" rx="4" fill="none" stroke="#2A4A6A" stroke-width="2"/>
+          <rect x="38" y="656" width="474" height="54" rx="3" fill="#0A4A6A"/>
+          <!-- pool water -->
+          <rect x="42" y="660" width="466" height="46" rx="2" fill="#0E6A8A" opacity="0.9"/>
+          <!-- lane ropes -->
+          <line x1="42" y1="675" x2="508" y2="675" stroke="#F5C518" stroke-width="2" stroke-dasharray="6,6" opacity="0.6"/>
+          <line x1="42" y1="685" x2="508" y2="685" stroke="#F5C518" stroke-width="2" stroke-dasharray="6,6" opacity="0.6"/>
+          <line x1="42" y1="695" x2="508" y2="695" stroke="#F5C518" stroke-width="2" stroke-dasharray="6,6" opacity="0.6"/>
+          <!-- pool edge steps -->
+          <rect x="38" y="656" width="8" height="54" rx="1" fill="#0A3A5A"/>
+          <rect x="502" y="656" width="8" height="54" rx="1" fill="#0A3A5A"/>
+          <!-- underwater light -->
+          <ellipse cx="200" cy="690" rx="20" ry="6" fill="#4AC8F8" opacity="0.25" filter="url(#glow)"/>
+          <ellipse cx="380" cy="690" rx="20" ry="6" fill="#4AC8F8" opacity="0.25" filter="url(#glow)"/>
+          <!-- label -->
+          <rect x="38" y="651" width="175" height="20" rx="2" fill="#1A1A1A" opacity="0.9"/>
+          <text x="50" y="665" font-family="sans-serif" font-size="9" fill="white" letter-spacing="1">🏊 INDOOR SWIMMING POOL</text>
+
+          <!-- SUITES -->
+          <rect x="546" y="648" width="190" height="70" rx="4" fill="#2A2018" filter="url(#roomShadow)"/>
+          <rect x="546" y="648" width="190" height="70" rx="4" fill="none" stroke="#8A7050" stroke-width="1.5"/>
+          <!-- suite bed -->
+          <rect x="560" y="662" width="80" height="48" rx="3" fill="#4A3828"/>
+          <rect x="565" y="658" width="70" height="12" rx="2" fill="#5A4838"/>
+          <rect x="568" y="663" width="30" height="38" rx="2" fill="#6A5848"/>
+          <rect x="602" y="663" width="30" height="38" rx="2" fill="#6A5848"/>
+          <!-- bedside tables -->
+          <rect x="555" y="678" width="10" height="18" rx="1" fill="#5A4030"/>
+          <rect x="640" y="678" width="10" height="18" rx="1" fill="#5A4030"/>
+          <!-- lounge chair -->
+          <rect x="660" y="665" width="60" height="38" rx="5" fill="#3A2818"/>
+          <rect x="662" y="662" width="56" height="12" rx="3" fill="#4A3828"/>
+          <!-- label -->
+          <rect x="556" y="651" width="80" height="20" rx="2" fill="#1A1A1A" opacity="0.85"/>
+          <text x="568" y="665" font-family="sans-serif" font-size="9" fill="white" letter-spacing="1">🛏 SUITES</text>
+
+          <!-- SPA COMPLEX -->
+          <rect x="754" y="648" width="200" height="70" rx="4" fill="#1E2A2A" filter="url(#roomShadow)"/>
+          <rect x="754" y="648" width="200" height="70" rx="4" fill="none" stroke="#3A6A6A" stroke-width="1.5"/>
+          <!-- spa pool -->
+          <rect x="764" y="660" width="90" height="50" rx="8" fill="#0A4A4A"/>
+          <rect x="768" y="664" width="82" height="42" rx="6" fill="#1A6A6A" opacity="0.8"/>
+          <!-- spa bubbles -->
+          <circle cx="795" cy="690" r="3" fill="#4ACACA" opacity="0.5"/>
+          <circle cx="810" cy="682" r="2" fill="#4ACACA" opacity="0.4"/>
+          <circle cx="820" cy="694" r="2.5" fill="#4ACACA" opacity="0.45"/>
+          <circle cx="780" cy="685" r="2" fill="#4ACACA" opacity="0.4"/>
+          <!-- spa bench/seating -->
+          <rect x="864" y="663" width="80" height="28" rx="4" fill="#2A4A4A"/>
+          <rect x="867" y="660" width="74" height="8" rx="3" fill="#3A5A5A"/>
+          <!-- label -->
+          <rect x="764" y="651" width="115" height="20" rx="2" fill="#1A1A1A" opacity="0.85"/>
+          <text x="776" y="665" font-family="sans-serif" font-size="9" fill="white" letter-spacing="1">♨ SPA COMPLEX</text>
+
+          <!-- LABEL: BEDROCK LAYER -->
+          <circle cx="975" cy="665" r="5" fill="#8A8A8A"/>
+          <text x="988" y="660" font-family="sans-serif" font-size="11" fill="white" letter-spacing="2" font-weight="700">BEDROCK LAYER</text>
+          <text x="988" y="675" font-family="sans-serif" font-size="9" fill="#bbb" letter-spacing="1">(POOL/SPA/SUITES)</text>
+
+          <!-- Vertical connector shafts -->
+          <rect x="422" y="104" width="26" height="76" fill="#3A3A3A"/>
+          <rect x="422" y="265" width="26" height="20" fill="#3A3A3A"/>
+          <rect x="422" y="445" width="26" height="36" fill="#3A3A3A"/>
+
+          <!-- depth indicator on left edge -->
+          <rect x="0" y="118" width="4" height="152" fill="#8B5E3C"/>
+          <rect x="0" y="270" width="4" height="185" fill="#5C3D1E"/>
+          <rect x="0" y="455" width="4" height="185" fill="#3A2410"/>
+          <rect x="0" y="640" width="4" height="80" fill="#4A4A4A"/>
+        </svg>
+
+        <!-- FOG OVERLAY SVG -->
+        <svg id="fog-overlay" viewBox="0 0 100 100" preserveAspectRatio="none"
+             style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;">
+          <defs>
+            <linearGradient id="fogGrad" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+              <stop id="fog-stop-clear" offset="0%" stop-color="black" stop-opacity="0"/>
+              <stop id="fog-stop-start" offset="0%" stop-color="black" stop-opacity="0"/>
+              <stop id="fog-stop-mid" offset="0%" stop-color="black" stop-opacity="0.88"/>
+              <stop id="fog-stop-end" offset="100%" stop-color="black" stop-opacity="0.97"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#fogGrad)"/>
+        </svg>
+      </div>
+
+      <div class="map-legend">
+        <div class="map-legend-item">
+          <div class="map-legend-dot" style="background:#8B5E3C"></div>
+          Top Soil — Lobby/Reception
+        </div>
+        <div class="map-legend-item">
+          <div class="map-legend-dot" style="background:#5C3D1E"></div>
+          Subsoil — Guest Rooms
+        </div>
+        <div class="map-legend-item">
+          <div class="map-legend-dot" style="background:#3A2410"></div>
+          Parent Material — Dining
+        </div>
+        <div class="map-legend-item">
+          <div class="map-legend-dot" style="background:#4A4A4A"></div>
+          Bedrock — Pool/Spa/Suites
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADMIN PAGE
+══════════════════════════════════════ -->
+<div id="admin-page" class="page">
+  <div class="admin-header">
+    <div class="admin-logo-text">SUL<span>T</span>ANIA <span style="font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.3);font-family:'DM Sans',sans-serif;font-weight:300;margin-left:8px">ADMIN</span></div>
+    <div class="admin-badge">Protocol 99 — Elevated Access</div>
+  </div>
+
+  <div class="admin-main">
+    <div class="admin-back" onclick="goBack()">Back to Login</div>
+
+    <div class="admin-title">System Control</div>
+    <div class="admin-heading">Progress Management</div>
+
+    <!-- Current Display -->
+    <div class="admin-current-display">
+      <div>
+        <div class="admin-current-label">Current Completion</div>
+        <div style="font-size:12px;letter-spacing:1px;color:rgba(255,255,255,0.3);margin-top:6px;font-family:'DM Sans',sans-serif;">Sultania Underground Development</div>
+      </div>
+      <div class="admin-current-pct" id="admin-pct-display">0%</div>
+    </div>
+
+    <!-- Direct Set -->
+    <div class="admin-card">
+      <div class="admin-card-title">Immediate Update</div>
+      <div class="admin-field-row single">
+        <div class="admin-field">
+          <label>Set Completion Percentage</label>
+          <div class="range-wrap">
+            <input type="range" class="admin-range" id="direct-range" min="0" max="100" value="0" oninput="updateRangeVal(this.value)">
+            <div class="range-val" id="range-display">0%</div>
+          </div>
+        </div>
+      </div>
+      <div class="admin-field-row single" style="margin-bottom:0">
+        <div class="admin-field">
+          <label>Or Enter Exact Value</label>
+          <input type="number" class="admin-input" id="direct-input" min="0" max="100" placeholder="0 — 100" oninput="syncRange(this.value)">
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="admin-btn primary" onclick="applyDirect()">Apply Immediately</button>
+      </div>
+      <div class="admin-success" id="direct-success">✓ &nbsp; Progress updated successfully — viewers will see the change.</div>
+    </div>
+
+    <!-- Scheduled Changes -->
+    <div class="admin-card">
+      <div class="admin-card-title">Schedule Future Change</div>
+      <div class="admin-field-row">
+        <div class="admin-field">
+          <label>Target Date</label>
+          <input type="date" class="admin-input" id="sched-date">
+        </div>
+        <div class="admin-field">
+          <label>Target Time</label>
+          <input type="time" class="admin-input" id="sched-time">
+        </div>
+      </div>
+      <div class="admin-field-row single">
+        <div class="admin-field">
+          <label>Target Percentage at that Date/Time</label>
+          <div class="range-wrap">
+            <input type="range" class="admin-range" id="sched-range" min="0" max="100" value="0" oninput="updateSchedVal(this.value)">
+            <div class="range-val" id="sched-range-display">0%</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="admin-btn primary" onclick="addSchedule()">Schedule Change</button>
+      </div>
+      <div class="admin-success" id="sched-success">✓ &nbsp; Change scheduled — will auto-apply at the set date/time.</div>
+    </div>
+
+    <!-- Scheduled List -->
+    <div class="admin-card">
+      <div class="admin-card-title">Pending Scheduled Changes</div>
+      <div class="scheduled-list" id="sched-list">
+        <div class="scheduled-empty">No scheduled changes</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  STATE & STORAGE
+// ═══════════════════════════════════════════
+const STORAGE_KEY_PROGRESS = 'sultania_progress';
+const STORAGE_KEY_SCHED    = 'sultania_scheduled';
+
+function getProgress() {
+  const v = localStorage.getItem(STORAGE_KEY_PROGRESS);
+  return v !== null ? parseFloat(v) : 2;
+}
+function setProgress(val) {
+  val = Math.min(100, Math.max(0, parseFloat(val) || 0));
+  localStorage.setItem(STORAGE_KEY_PROGRESS, val.toString());
+  return val;
+}
+function getScheduled() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY_SCHED) || '[]'); }
+  catch(e) { return []; }
+}
+function saveScheduled(arr) {
+  localStorage.setItem(STORAGE_KEY_SCHED, JSON.stringify(arr));
+}
+
+// ═══════════════════════════════════════════
+//  PAGE ROUTING
+// ═══════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+// ═══════════════════════════════════════════
+//  LOGIN
+// ═══════════════════════════════════════════
+const VIEWER_KEY = 'SAUDIprojectKEY2034';
+const ADMIN_KEY  = 'Protocol99';
+
+function attemptLogin() {
+  const input = document.getElementById('key-input');
+  const keyVal = input.value;
+  const errEl  = document.getElementById('login-error');
+
+  if (!keyVal || keyVal.trim() === '') {
+    showError(input, errEl, '⚠ &nbsp; No Key Entered — Access Denied');
+    return;
+  }
+  if (keyVal === VIEWER_KEY) {
+    errEl.classList.remove('show');
+    input.classList.remove('error');
+    checkScheduledUpdates();
+    renderViewerPage();
+    setTimeout(() => showPage('viewer-page'), 80);
+    return;
+  }
+  if (keyVal === ADMIN_KEY) {
+    errEl.classList.remove('show');
+    input.classList.remove('error');
+    checkScheduledUpdates();
+    renderAdminPage();
+    setTimeout(() => showPage('admin-page'), 80);
+    return;
+  }
+  showError(input, errEl, '⚠ &nbsp; Access Denied — Invalid Key');
+}
+
+function showError(input, errEl, msg) {
+  input.classList.remove('error');
+  void input.offsetWidth;
+  input.classList.add('error');
+  errEl.innerHTML = msg;
+  errEl.classList.add('show');
+  setTimeout(() => input.classList.remove('error'), 500);
+}
+
+document.getElementById('key-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') attemptLogin();
+});
+
+function goBack() {
+  document.getElementById('key-input').value = '';
+  document.getElementById('login-error').classList.remove('show');
+  showPage('login-page');
+}
+
+// ═══════════════════════════════════════════
+//  FOG / PROGRESS RENDERING
+// ═══════════════════════════════════════════
+// The SVG map goes from sky (top, ~0%) to bedrock (bottom, ~100%)
+// We want to reveal from the top based on progress %
+// At 2% progress: only top 2% is clear
+// Fog gradient: above (progress%) = transparent, just below = dark, further = near-opaque
+
+function renderFog(pct) {
+  const p = Math.min(100, Math.max(0, pct));
+  // The "clear" zone ends at p% from top
+  // Transition zone: p% to (p+5)% — from clear to heavy fog
+  const clearEnd   = p;                          // % from top: clear above this
+  const fogStart   = Math.min(p + 1.5, 100);     // fog starts
+  const fogMid     = Math.min(p + 5, 100);       // heavily fogged
+
+  const s0 = document.getElementById('fog-stop-clear');
+  const s1 = document.getElementById('fog-stop-start');
+  const s2 = document.getElementById('fog-stop-mid');
+  const s3 = document.getElementById('fog-stop-end');
+
+  if (p === 0) {
+    // Total darkness with just a tiny sliver visible at top
+    s0.setAttribute('offset', '0%'); s0.setAttribute('stop-opacity', '0');
+    s1.setAttribute('offset', '2%'); s1.setAttribute('stop-opacity', '0.4');
+    s2.setAttribute('offset', '5%'); s2.setAttribute('stop-opacity', '0.93');
+    s3.setAttribute('offset', '100%'); s3.setAttribute('stop-opacity', '0.98');
+  } else {
+    s0.setAttribute('offset', '0%'); s0.setAttribute('stop-opacity', '0');
+    s1.setAttribute('offset', `${clearEnd}%`); s1.setAttribute('stop-opacity', '0');
+    s2.setAttribute('offset', `${fogStart}%`); s2.setAttribute('stop-opacity', '0.72');
+    s3.setAttribute('offset', `${fogMid}%`); s3.setAttribute('stop-opacity', '0.97');
+  }
+}
+
+// ═══════════════════════════════════════════
+//  VIEWER PAGE
+// ═══════════════════════════════════════════
+// Phase thresholds (% of project)
+const PHASES = [
+  { name: 'Entrance', threshold: 0 },
+  { name: 'Lobby',    threshold: 15 },
+  { name: 'Rooms',    threshold: 35 },
+  { name: 'Dining',   threshold: 55 },
+  { name: 'Suites',   threshold: 75 },
+  { name: 'Pool & Spa', threshold: 90 }
+];
+
+function renderViewerPage() {
+  const pct = getProgress();
+  // Animate progress bar
+  setTimeout(() => {
+    document.getElementById('viewer-pct-display').innerHTML = `${Math.round(pct)}<span>%</span>`;
+    document.getElementById('viewer-progress-fill').style.width = `${pct}%`;
+  }, 300);
+
+  // Phase dots
+  PHASES.forEach((ph, i) => {
+    const dot  = document.getElementById(`phase-${i}`);
+    const name = document.getElementById(`phase-name-${i}`);
+    const active = pct >= ph.threshold;
+    dot.classList.toggle('active', active);
+    name.classList.toggle('active', active);
+  });
+
+  // Fog
+  setTimeout(() => renderFog(pct), 100);
+}
+
+// ═══════════════════════════════════════════
+//  ADMIN PAGE
+// ═══════════════════════════════════════════
+function renderAdminPage() {
+  const pct = getProgress();
+  document.getElementById('admin-pct-display').textContent = `${Math.round(pct)}%`;
+  document.getElementById('direct-range').value = pct;
+  document.getElementById('range-display').textContent = `${Math.round(pct)}%`;
+  document.getElementById('direct-input').value = Math.round(pct);
+  document.getElementById('sched-range').value = Math.round(pct);
+  document.getElementById('sched-range-display').textContent = `${Math.round(pct)}%`;
+  renderScheduledList();
+
+  // Set default date to today
+  const now = new Date();
+  const dateStr = now.toISOString().split('T')[0];
+  document.getElementById('sched-date').value = dateStr;
+  document.getElementById('sched-time').value = '12:00';
+}
+
+function updateRangeVal(val) {
+  document.getElementById('range-display').textContent = `${Math.round(val)}%`;
+  document.getElementById('direct-input').value = Math.round(val);
+}
+function syncRange(val) {
+  const v = Math.min(100, Math.max(0, parseInt(val) || 0));
+  document.getElementById('direct-range').value = v;
+  document.getElementById('range-display').textContent = `${v}%`;
+}
+function updateSchedVal(val) {
+  document.getElementById('sched-range-display').textContent = `${Math.round(val)}%`;
+}
+
+function applyDirect() {
+  const val = parseFloat(document.getElementById('direct-range').value);
+  const newPct = setProgress(val);
+  document.getElementById('admin-pct-display').textContent = `${Math.round(newPct)}%`;
+  const s = document.getElementById('direct-success');
+  s.classList.add('show');
+  setTimeout(() => s.classList.remove('show'), 3200);
+}
+
+function addSchedule() {
+  const date = document.getElementById('sched-date').value;
+  const time = document.getElementById('sched-time').value;
+  const pct  = parseFloat(document.getElementById('sched-range').value);
+  if (!date || !time) { alert('Please set both date and time.'); return; }
+
+  const arr = getScheduled();
+  const id  = Date.now().toString();
+  arr.push({ id, date, time, pct });
+  arr.sort((a,b) => new Date(`${a.date}T${a.time}`) - new Date(`${b.date}T${b.time}`));
+  saveScheduled(arr);
+  renderScheduledList();
+
+  const s = document.getElementById('sched-success');
+  s.classList.add('show');
+  setTimeout(() => s.classList.remove('show'), 3200);
+}
+
+function deleteSchedule(id) {
+  let arr = getScheduled().filter(x => x.id !== id);
+  saveScheduled(arr);
+  renderScheduledList();
+}
+
+function renderScheduledList() {
+  const arr = getScheduled();
+  const el  = document.getElementById('sched-list');
+  if (arr.length === 0) {
+    el.innerHTML = '<div class="scheduled-empty">No scheduled changes pending</div>';
+    return;
+  }
+  el.innerHTML = arr.map(item => {
+    const dt  = new Date(`${item.date}T${item.time}`);
+    const now = new Date();
+    const isPast = dt < now;
+    const dateStr = dt.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'});
+    const timeStr = dt.toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'});
+    return `
+      <div class="scheduled-item">
+        <div class="scheduled-item-info">
+          <div class="scheduled-tag">${isPast ? 'APPLIED' : 'PENDING'}</div>
+          <div class="scheduled-info-text">${dateStr} at ${timeStr}</div>
+          <div class="scheduled-pct-badge">${Math.round(item.pct)}%</div>
+        </div>
+        <button class="admin-btn danger" onclick="deleteSchedule('${item.id}')">Remove</button>
+      </div>
+    `;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+//  SCHEDULED UPDATES — AUTO CHECK
+// ═══════════════════════════════════════════
+function checkScheduledUpdates() {
+  const arr = getScheduled();
+  const now = new Date();
+  let changed = false;
+  let latestPct = null;
+
+  arr.forEach(item => {
+    const dt = new Date(`${item.date}T${item.time}`);
+    if (dt <= now) {
+      latestPct = item.pct;
+      changed = true;
+    }
+  });
+
+  if (changed && latestPct !== null) {
+    setProgress(latestPct);
+    // Clean up applied ones
+    const remaining = arr.filter(item => new Date(`${item.date}T${item.time}`) > now);
+    saveScheduled(remaining);
+  }
+}
+
+// Poll every 30 seconds to auto-apply scheduled updates
+setInterval(() => {
+  checkScheduledUpdates();
+  // If viewer page is active, re-render it
+  if (document.getElementById('viewer-page').classList.contains('active')) {
+    renderViewerPage();
+  }
+  // If admin page is active, refresh display
+  if (document.getElementById('admin-page').classList.contains('active')) {
+    const pct = getProgress();
+    document.getElementById('admin-pct-display').textContent = `${Math.round(pct)}%`;
+    renderScheduledList();
+  }
+}, 30000);
+
+// Initial boot
+checkScheduledUpdates();
+</script>
+</body>
+</html>
